@@ -1,5 +1,7 @@
 # ATLAS Desktop
 
+[![CI](https://github.com/atlas-earth-signal/atlas-desktop/actions/workflows/ci.yml/badge.svg)](https://github.com/atlas-earth-signal/atlas-desktop/actions/workflows/ci.yml)
+
 ATLASのデスクトップ／モバイル配布物です。Windows単体実行ファイル
 （トレイ常駐・インストーラー付き）とAndroidアプリ（Capacitor）を
 ビルドします。
