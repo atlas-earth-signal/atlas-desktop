@@ -1,0 +1,26 @@
+{
+  "name": "atlas-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop and mobile builds for ATLAS.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:exe": "node platform/windows/build-exe.mjs",
+    "build:exe:linux": "node platform/windows/build-exe.mjs --target linux-x64",
+    "sync:android": "cd platform/android && npx cap sync android",
+    "build:apk": "cd platform/android/android && ./gradlew assembleDebug",
+    "check-public": "bash scripts/check-public.sh",
+    "verify": "npm run check-public && node --check platform/windows/build-exe.mjs"
+  },
+  "dependencies": {
+    "@atlas-earth-signal/earth-signal-server": "^0.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6",
+    "resedit": "^3.1.1"
+  }
+}

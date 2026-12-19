@@ -1,0 +1,38 @@
+name: Android APK
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+    inputs:
+      console_dist_url:
+        description: 'URL of a zip containing the web console static files'
+        required: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Fetch console static files
+        run: |
+          curl -fsSL "${{ inputs.console_dist_url }}" -o console-dist.zip
+          mkdir -p console-dist && unzip -q console-dist.zip -d console-dist
+      - name: Sync Capacitor
+        working-directory: platform/android
+        run: |
+          npm ci
+          npx cap sync android
+      - name: Build debug APK
+        working-directory: platform/android/android
+        run: ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-android-apk
+          path: platform/android/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

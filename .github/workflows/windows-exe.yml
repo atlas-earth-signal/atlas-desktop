@@ -1,0 +1,35 @@
+name: Windows exe
+permissions:
+  contents: read
+  packages: read
+on:
+  workflow_dispatch:
+    inputs:
+      console_dist_url:
+        description: 'URL of a zip containing the web console static files'
+        required: true
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@atlas-earth-signal'
+      - run: npm install --no-audit --no-fund
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fetch console static files
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "${{ inputs.console_dist_url }}" -OutFile console-dist.zip
+          Expand-Archive console-dist.zip -DestinationPath console-dist
+      - run: npm run build:exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-windows-exe
+          path: dist-exe/
+          if-no-files-found: error

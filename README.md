@@ -1,0 +1,31 @@
+# ATLAS Desktop
+
+ATLASのデスクトップ／モバイル配布物です。Windows単体実行ファイル
+（トレイ常駐・インストーラー付き）とAndroidアプリ（Capacitor）を
+ビルドします。
+
+同梱するWebコンソールの静的ファイルは、ビルド時に指定する成果物
+（`console-dist/` ディレクトリ、または `ATLAS_CONSOLE_DIST` 環境変数）
+から取り込みます。
+
+## Windows
+
+```sh
+npm ci
+npm run build:exe
+```
+
+`dist-exe/` に実行ファイルとインストーラーが出力されます。
+
+## Android
+
+```sh
+npm ci
+npm run sync:android
+npm run build:apk
+```
+
+接続先APIは初回起動時に入力します。詳細は `docs/android-app.md` と
+`docs/windows-exe.md` を参照してください。
+
+Node.js 22 以上が必要です。ライセンスは MIT です。
