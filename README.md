@@ -10,6 +10,12 @@ ATLASのデスクトップ／モバイル配布物です。Windows単体実行�
 （`console-dist/` ディレクトリ、または `ATLAS_CONSOLE_DIST` 環境変数）
 から取り込みます。
 
+## セットアップ
+
+依存パッケージはGitHub Packagesから取得します。`npm ci` の前に、
+`read:packages` 権限を持つトークンを環境変数 `NODE_AUTH_TOKEN` へ
+設定してください（`.npmrc` にレジストリ設定があります）。
+
 ## Windows
 
 ```sh
