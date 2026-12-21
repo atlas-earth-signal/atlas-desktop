@@ -1,11 +1,9 @@
-; ------------------
-; ATLAS インストーラー（Inno Setup 6）。
+; 🔐 ATLAS インストーラー（Inno Setup 6）。
 ; 先に npm run build:exe で dist-exe\ATLAS.exe / ATLAS-CLI.exe を作り、
 ; platform\windows\build-installer.bat でコンパイルする。
 ; 管理者権限なしのユーザー単位インストールが既定。
 ; データ（DB・設定・ログ）は %LOCALAPPDATA%\ATLAS に置かれ、
 ; アンインストールしても消えない。
-; ------------------
 
 #ifndef MyAppVersion
 #define MyAppVersion "0.1.0"
@@ -66,7 +64,7 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilen
 Name: "{userstartup}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Parameters: "--background"; IconFilename: "{app}\atlas.ico"; Tasks: startup
 
 [Registry]
-; アプリ内・トレイからの自動起動登録（HKCU Run）は
+; 🚀 アプリ内・トレイからの自動起動登録（HKCU Run）は
 ; アンインストール時に一緒に外す。値が無ければ何もしない。
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "ATLAS"; Flags: uninsdeletevalue dontcreatekey
 
@@ -74,10 +72,8 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 Filename: "{app}\{#MyAppExeName}"; Description: "ATLAS を起動してコンソールを開く"; Flags: nowait postinstall skipifsilent
 
 [Code]
-// ------------------
-// アンインストール前に起動中の ATLAS を止める。
+// 🚀 アンインストール前に起動中の ATLAS を止める。
 // データフォルダ（%LOCALAPPDATA%\ATLAS）は残す。
-// ------------------
 function InitializeUninstall(): Boolean;
 var
   ResultCode: Integer;
@@ -87,12 +83,10 @@ begin
   Result := True;
 end;
 
-// ------------------
-// アンインストール完了後、データフォルダ
+// 📡 アンインストール完了後、データフォルダ
 // （設定・DB・ログ・配信画面プロファイル）も消すか確認する。
 // 既定は残す（再インストールで引き継げる）。
 // サイレント時は確認せず残す。
-// ------------------
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   DataDir: String;

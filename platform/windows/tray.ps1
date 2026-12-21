@@ -1,11 +1,9 @@
-# ------------------
-# ATLAS トレイ常駐（Windows）。
+# 📡 ATLAS トレイ常駐（Windows）。
 # ATLAS.exe がデータフォルダへ展開して起動する。単体では使わない。
 # メニュー: コンソール / 設定 / データフォルダ / ログ /
 # スタートアップ登録 / 終了。高深刻度イベントの通知ファイル
 # （notify フォルダ）も見張ってバルーン通知を出す。
 # 本体プロセスが終わったらトレイも静かに終わる。
-# ------------------
 param(
     [Parameter(Mandatory = $true)][int]$AtlasPid,
     [Parameter(Mandatory = $true)][int]$Port,
@@ -150,7 +148,7 @@ $itemUninstall.Add_Click({
 
 $itemExit = $menu.Items.Add("ATLAS を終了")
 $itemExit.Add_Click({
-    # 本体側の見張りが stop.request を拾って終了処理に入る。
+    # 🚀 本体側の見張りが stop.request を拾って終了処理に入る。
     Set-Content -Path (Join-Path $DataDir "stop.request") -Value (Get-Date).ToString("o")
     $notifyIcon.Visible = $false
     [System.Windows.Forms.Application]::Exit()
@@ -159,9 +157,7 @@ $itemExit.Add_Click({
 $notifyIcon.ContextMenuStrip = $menu
 $notifyIcon.Add_DoubleClick({ Open-Console })
 
-# ------------------
-# 通知ファイルと本体の生存を2秒ごとに見張る。
-# ------------------
+# 📡 通知ファイルと本体の生存を2秒ごとに見張る。
 $timer = New-Object System.Windows.Forms.Timer
 $timer.Interval = 2000
 $timer.Add_Tick({
@@ -179,7 +175,7 @@ $timer.Add_Tick({
             $notifyIcon.BalloonTipIcon = [System.Windows.Forms.ToolTipIcon]::Warning
             $notifyIcon.ShowBalloonTip(10000)
         } catch {
-            # 壊れた通知ファイルは黙って捨てる。
+            # ⚠️ 壊れた通知ファイルは黙って捨てる。
         }
         Remove-Item $file.FullName -Force -ErrorAction SilentlyContinue
     }

@@ -1,9 +1,7 @@
-# ------------------
-# ATLAS アイコン生成（自作）。
+# 🌦️ ATLAS アイコン生成（自作）。
 # 紺地の角丸に地球の経緯線と信号アーク、橙の警報ドットを描く。
 # assets/atlas.png（512px）と assets/atlas.ico（16〜256px）を出す。
 # 実行: python3 platform/windows/tools/make-icon.py
-# ------------------
 import math
 from pathlib import Path
 
@@ -18,9 +16,7 @@ TEAL = (63, 182, 139, 255)
 
 
 def rounded_gradient(size):
-    # ------------------
-    # 縦グラデーションを角丸マスクで切り抜く。
-    # ------------------
+    # 💡 縦グラデーションを角丸マスクで切り抜く。
     gradient = Image.new("RGB", (1, size))
     for y in range(size):
         ratio = y / max(size - 1, 1)
@@ -47,9 +43,7 @@ def draw_icon():
     cx, cy, r = SIZE // 2, SIZE // 2 + 30, 300
     width = 34
 
-    # ------------------
-    # 地球: 外円と経線・緯線（楕円）で表す。
-    # ------------------
+    # 💡 地球: 外円と経線・緯線（楕円）で表す。
     draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=LINE, width=width)
     for ratio in (0.45, 0.85):
         rx = r * ratio
@@ -63,9 +57,7 @@ def draw_icon():
         )
     draw.line([cx - r, cy, cx + r, cy], fill=LINE, width=width - 10)
 
-    # ------------------
-    # 信号アーク: 右上へ広がる2本の弧と警報ドット。
-    # ------------------
+    # 🌦️ 信号アーク: 右上へ広がる2本の弧と警報ドット。
     dot_x, dot_y = cx + 205, cy - 205
     for radius, color in ((150, TEAL), (235, ACCENT)):
         box = [dot_x - radius, dot_y - radius, dot_x + radius, dot_y + radius]
@@ -77,9 +69,7 @@ def draw_icon():
         width=16,
     )
 
-    # ------------------
-    # 下部の基線: 地面と安定感を表す。
-    # ------------------
+    # 💡 下部の基線: 地面と安定感を表す。
     base_y = cy + r + 78
     draw.rounded_rectangle(
         [cx - 250, base_y, cx + 250, base_y + 34], radius=17, fill=TEAL
@@ -94,11 +84,9 @@ def main():
     icon.resize((512, 512), Image.LANCZOS).save(assets / "atlas.png")
     sizes = [(16, 16), (24, 24), (32, 32), (48, 48), (64, 64),
              (128, 128), (256, 256)]
-    # ------------------
-    # ICO は BMP 形式で出す。PNG 形式の小さいアイコンで資源を
+    # ⚠️ ICO は BMP 形式で出す。PNG 形式の小さいアイコンで資源を
     # 置き換えると、実行ファイルの資源セクションが縮んで
     # SEA ブロブ注入時に再配置情報が壊れる（実測）。
-    # ------------------
     icon.save(
         assets / "atlas.ico", format="ICO", sizes=sizes, bitmap_format="bmp"
     )

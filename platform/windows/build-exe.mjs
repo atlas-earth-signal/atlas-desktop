@@ -1,6 +1,5 @@
 /**
- * ------------------
- * ATLAS 単体実行ファイルのビルド。
+ * 🔌 ATLAS 単体実行ファイルのビルド。
  *
  * 手順:
  * 1. 通常ビルド（tsc + コンソール）
@@ -16,7 +15,6 @@
  * 既定は win32-x64 で、dist-exe/ATLAS.exe（GUI・トレイ常駐）と
  * dist-exe/ATLAS-CLI.exe（コンソール）を出す。
  * linux-x64 は検証用に dist-exe/ATLAS と ATLAS-CLI を出す。
- * ------------------
  */
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -36,18 +34,15 @@ import * as ResEdit from 'resedit';
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const platformDir = join(rootDir, 'platform', 'windows');
 const SENTINEL_FUSE = 'NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2';
-/* ------------------
-   同梱する Node.js の版。本体の動作確認対象（Node 22）に固定し、
+/* ✅ 同梱する Node.js の版。本体の動作確認対象（Node 22）に固定し、
    SEA ブロブ生成と注入先で同じ版を使う（版が違うと読み込めない）。
    更新時は ATLAS_SEA_NODE_VERSION で上書きして動作確認すること。
-   ------------------ */
+ */
 const SEA_NODE_VERSION =
   process.env.ATLAS_SEA_NODE_VERSION?.trim() || 'v22.24.0';
 
 /**
- * ------------------
- * コマンドを実行し、失敗したら即座に止める。
- * ------------------
+ * 🚨 コマンドを実行し、失敗したら即座に止める。
  */
 function run(command, args, options = {}) {
   console.log(`> ${command} ${args.join(' ')}`);
@@ -63,9 +58,7 @@ function run(command, args, options = {}) {
 }
 
 /**
- * ------------------
- * 引数解析。未知の引数は使い方と一緒に落とす。
- * ------------------
+ * 🔄 引数解析。未知の引数は使い方と一緒に落とす。
  */
 function parseArgs(argv) {
   const args = {target: 'win32-x64', out: join(rootDir, 'dist-exe'), skipBuild: false};
@@ -83,9 +76,7 @@ function parseArgs(argv) {
 }
 
 /**
- * ------------------
- * ディレクトリ配下のファイルを相対パス一覧で返す。
- * ------------------
+ * 📁 ディレクトリ配下のファイルを相対パス一覧で返す。
  */
 function listFiles(dir, prefix = '') {
   const files = [];
@@ -98,9 +89,7 @@ function listFiles(dir, prefix = '') {
 }
 
 /**
- * ------------------
- * nodejs.org からファイルを取得し、SHASUMS256.txt で照合する。
- * ------------------
+ * 📁 nodejs.org からファイルを取得し、SHASUMS256.txt で照合する。
  */
 async function downloadVerified(relativePath) {
   const url = `https://nodejs.org/dist/${SEA_NODE_VERSION}/${relativePath}`;
@@ -131,10 +120,8 @@ async function downloadVerified(relativePath) {
 }
 
 /**
- * ------------------
- * 対象プラットフォームの Node.js バイナリを用意する。
+ * 💡 対象プラットフォームの Node.js バイナリを用意する。
  * 版は SEA_NODE_VERSION に固定する（実行中の Node とは別）。
- * ------------------
  */
 async function obtainNodeBinary(target, buildDir) {
   if (target === 'win32-x64') {
@@ -148,10 +135,8 @@ async function obtainNodeBinary(target, buildDir) {
 }
 
 /**
- * ------------------
- * SEA ブロブ生成用の、ビルド機で動く同版 Node.js を用意する。
+ * 📥 SEA ブロブ生成用の、ビルド機で動く同版 Node.js を用意する。
  * 実行中の Node が同版ならそれを使い、違えば取得する。
- * ------------------
  */
 async function obtainHostNode(buildDir) {
   if (process.version === SEA_NODE_VERSION) return process.execPath;
@@ -182,10 +167,8 @@ async function obtainHostNode(buildDir) {
 }
 
 /**
- * ------------------
- * PE のサブシステムを書き換える（2=GUI、3=コンソール）。
+ * 🖥️ PE のサブシステムを書き換える（2=GUI、3=コンソール）。
  * GUI 版は黒いコンソール画面を出さずトレイ常駐する。
- * ------------------
  */
 function patchSubsystem(buffer, subsystem) {
   const peOffset = buffer.readUInt32LE(0x3c);
@@ -197,19 +180,15 @@ function patchSubsystem(buffer, subsystem) {
   if (magic !== 0x20b && magic !== 0x10b) {
     throw new Error(`未知の PE 形式です: 0x${magic.toString(16)}`);
   }
-  /* ------------------
-     Subsystem は Optional Header 先頭から 68 バイト目（PE32/PE32+ 共通）。
-     ------------------ */
+  /* 💡 Subsystem は Optional Header 先頭から 68 バイト目（PE32/PE32+ 共通）。 */
   buffer.writeUInt16LE(subsystem, optionalHeader + 68);
   return buffer;
 }
 
 /**
- * ------------------
- * Windows 実行ファイルへアイコンとバージョン情報を設定する。
+ * ⚙️ Windows 実行ファイルへアイコンとバージョン情報を設定する。
  * Node.js 本体の署名はこの時点で外れる（未署名配布になる）。
  * SEA ブロブ注入より前に行うこと（注入後の資源書き換えは避ける）。
- * ------------------
  */
 function brandWindowsExe(buffer, version, gui) {
   const exe = ResEdit.NtExecutable.from(buffer, {ignoreCert: true});
@@ -248,9 +227,7 @@ function brandWindowsExe(buffer, version, gui) {
 }
 
 /**
- * ------------------
- * ビルド本体。
- * ------------------
+ * 💡 ビルド本体。
  */
 async function main() {
   const args = parseArgs(process.argv.slice(2));
@@ -261,16 +238,13 @@ async function main() {
   mkdirSync(args.out, {recursive: true});
 
   if (!args.skipBuild) {
-    // ------------------
-    // 同梱物はビルド時に指定する成果物を使うため、ここでは再ビルドしない。
-    // ------------------
+    // 💡 同梱物はビルド時に指定する成果物を使うため、ここでは再ビルドしない。
   }
 
-  /* ------------------
-     サーバー一式を1ファイルへ束ねる。@resvg/resvg-js は
+  /* 🖼️ サーバー一式を1ファイルへ束ねる。@resvg/resvg-js は
      ネイティブ任意依存のため外部参照のままにし、無い環境では
      速報画像が SVG へフォールバックする（本体の既定動作）。
-     ------------------ */
+   */
   const bundlePath = join(buildDir, 'atlas.cjs');
   run(join(rootDir, 'node_modules', '.bin', 'esbuild'), [
     join(rootDir, 'node_modules', '@atlas-earth-signal', 'earth-signal-server', 'dist', 'desktop-main.js'),
@@ -282,9 +256,7 @@ async function main() {
     '--external:@resvg/resvg-js',
   ]);
 
-  /* ------------------
-     SEA 資産: コンソール静的ファイル一式、トレイ、アイコン、バージョン。
-     ------------------ */
+  /* 📁 SEA 資産: コンソール静的ファイル一式、トレイ、アイコン、バージョン。 */
   const consoleDist = process.env.ATLAS_CONSOLE_DIST?.trim() || join(rootDir, 'console-dist');
   if (!existsSync(join(consoleDist, 'index.html'))) {
     throw new Error('コンソールが未ビルドです。--skip-build を外してください');
