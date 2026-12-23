@@ -1,0 +1,30 @@
+# 📌 ATLAS配信画面専用ビューアのWindows EXEビルド
+name: Broadcast viewer exe
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'platform/windows/broadcast-viewer/**'
+      - 'platform/windows/assets/**'
+      - '.github/workflows/broadcast-viewer.yml'
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish single-file exe
+        shell: pwsh
+        run: |
+          dotnet publish platform/windows/broadcast-viewer/AtlasBroadcastViewer.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -o dist-broadcast
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-broadcast-viewer
+          path: dist-broadcast/ATLAS-Broadcast.exe
+          if-no-files-found: error

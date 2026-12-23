@@ -9,3 +9,8 @@ console-dist/
 coverage/
 flash-qa-out/
 embed-qa-out/
+
+# 📌 .NETビルド生成物
+bin/
+obj/
+dist-broadcast/
