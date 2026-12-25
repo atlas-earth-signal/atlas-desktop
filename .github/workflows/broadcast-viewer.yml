@@ -23,7 +23,7 @@ jobs:
           dotnet publish platform/windows/broadcast-viewer/AtlasBroadcastViewer.csproj `
             -c Release -r win-x64 --self-contained true `
             -o dist-broadcast
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: atlas-broadcast-viewer
           path: dist-broadcast/ATLAS-Broadcast.exe
