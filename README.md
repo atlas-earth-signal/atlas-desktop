@@ -1,20 +1,22 @@
 # ATLAS Desktop
 
+[English](README.md) | [日本語](README.ja.md)
+
 [![CI](https://github.com/atlas-earth-signal/atlas-desktop/actions/workflows/ci.yml/badge.svg)](https://github.com/atlas-earth-signal/atlas-desktop/actions/workflows/ci.yml)
 
-ATLASのデスクトップ／モバイル配布物です。Windows単体実行ファイル
-（トレイ常駐・インストーラー付き）とAndroidアプリ（Capacitor）を
-ビルドします。
+Desktop and mobile builds of ATLAS. Builds a standalone Windows
+executable (tray-resident, with installer) and an Android app
+(Capacitor).
 
-同梱するWebコンソールの静的ファイルは、ビルド時に指定する成果物
-（`console-dist/` ディレクトリ、または `ATLAS_CONSOLE_DIST` 環境変数）
-から取り込みます。
+The bundled web console static files are taken at build time from a
+specified artifact (the `console-dist/` directory, or the
+`ATLAS_CONSOLE_DIST` environment variable).
 
-## セットアップ
+## Setup
 
-依存パッケージはGitHub Packagesから取得します。`npm ci` の前に、
-`read:packages` 権限を持つトークンを環境変数 `NODE_AUTH_TOKEN` へ
-設定してください（`.npmrc` にレジストリ設定があります）。
+Dependencies are fetched from GitHub Packages. Before `npm ci`, set a
+token with the `read:packages` permission in the `NODE_AUTH_TOKEN`
+environment variable (registry settings are in `.npmrc`).
 
 ## Windows
 
@@ -23,7 +25,7 @@ npm ci
 npm run build:exe
 ```
 
-`dist-exe/` に実行ファイルとインストーラーが出力されます。
+The executable and installer are output to `dist-exe/`.
 
 ## Android
 
@@ -33,7 +35,11 @@ npm run sync:android
 npm run build:apk
 ```
 
-接続先APIは初回起動時に入力します。詳細は `docs/android-app.md` と
-`docs/windows-exe.md` を参照してください。
+The API endpoint is entered on first launch. See `docs/android-app.md`
+and `docs/windows-exe.md` for details (in Japanese).
 
-Node.js 22 以上が必要です。ライセンスは MIT です。
+Node.js 22 or later is required.
+
+## License
+
+MIT License (see `LICENSE`).
