@@ -40,6 +40,8 @@ and `docs/windows-exe.md` for details (in Japanese).
 
 Node.js 22 or later is required.
 
+Dependency updates and rollback: see [docs/dependencies.md](docs/dependencies.md).
+
 ## License
 
 MIT License (see `LICENSE`).
